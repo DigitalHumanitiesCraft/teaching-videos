@@ -28,11 +28,18 @@ For the operator:
 
 For the next session:
 
+- Name the music in the credits of the four films when they are rendered again.
 - Safari, Firefox, a real phone and a screen reader have not been tried.
 - No learner has been tested.
 - Nobody has installed the skill on a computer without its programs.
 
 ## Entries
+
+### 2026-12-28 Published
+
+- Changed: repository public, films attached to the release `films`, page published by the workflow. The first run failed, because the push came before the release, and the second one published the page.
+- Corrected: the music in title and credits had not been named. It is now named and excluded from CC BY 4.0, see [project](project.md#licence). The credits inside the films do not name it yet.
+- Evidence: all checks of the page in Chrome repeated on the public address, the zip unpacked, and CLAUDE.md, AGENTS.md and knowledge/ answer with 404 there.
 
 ### 2026-12-28 Skill tried on another topic
 

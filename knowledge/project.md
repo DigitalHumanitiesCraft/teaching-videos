@@ -53,4 +53,4 @@ People who teach and want to see such films, and people who want to make one the
 
 ## Licence
 
-Films, texts and the text of the skill are under CC BY 4.0, code under MIT. The mark of Digital Humanities Craft is excluded and appears on the website and in the films only. Third-party material keeps its terms, listed in the [README](../README.md#licence-and-credits).
+Films, texts and the text of the skill are under CC BY 4.0, code under MIT. The mark of Digital Humanities Craft is excluded and appears on the website and in the films only. The music in the films was made with Suno and is excluded as well, because the terms of Suno (effective 3 September 2026) allow its use in public videos after an official download of a paid plan, and say nothing about passing it on under an open licence. Third-party material keeps its terms, listed in the [README](../README.md#licence-and-credits).

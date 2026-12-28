@@ -30,7 +30,7 @@ node studio/run.mjs film tei-letter
 
 ## Licences
 
-- Code: MIT, see `LICENSE`. The text of the skill, the texts of the films and the films themselves: CC BY 4.0, Christopher Pollin, Digital Humanities Craft.
+- Code: MIT, see `LICENSE`. The text of the skill, the texts of the films and the films themselves: CC BY 4.0, Christopher Pollin, Digital Humanities Craft. The music in the published films was made with Suno, is excluded and not part of this package.
 - Photographs in `kit/tei-letter/images/`: letters by Stefan Zweig to Anna Meingast, SZ-SAM/B7, Literaturarchiv Salzburg, Stefan Zweig Digital, https://stefanzweig.digital, CC BY 4.0. `letter.jpg` is the published photograph, the other sheets were cut out and made smaller.
 - Fonts in `kit/studio/fonts/`: SIL Open Font License 1.1, texts beside them.
 - `kit/studio/eu-ai-label.svg`: icon of the European Commission for labelling AI content, unchanged.

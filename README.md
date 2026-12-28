@@ -34,6 +34,7 @@ Watch the films at https://dhcraft.org/teaching-videos/.
 | Fonts Sora, Instrument Sans and IBM Plex Mono | SIL Open Font License 1.1, texts beside the files |
 | Round AI sign | [icon of the European Commission](https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content) for labelling AI content, unchanged |
 | Logo of Digital Humanities Craft | excluded. It stands on the website and in the films and is not part of the skill |
+| Music in title and credits of the films | made with Suno, excluded from CC BY 4.0. It is part of the films only and not of the skill |
 | Voice in the films | an AI clone of Christopher Pollin’s voice, made with ElevenLabs. The films may be reused, the clone itself is not given away |
 
 Each film names its further sources in its credits. Films, skill and website were made with Claude Opus 5.6 in Claude Code.
