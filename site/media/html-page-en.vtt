@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:04.500 --> 00:00:06.770
+We want to turn this letter into a web page.
+
+00:00:07.170 --> 00:00:11.300
+So we type its beginning into a text file called letter.html.
+
+00:00:11.900 --> 00:00:15.476
+At the top we add a heading, and at the bottom the source,
+
+00:00:15.476 --> 00:00:17.510
+the website Stefan Zweig Digital.
+
+00:00:18.210 --> 00:00:21.670
+But when we open the file in a browser, everything runs together.
+
+00:00:22.370 --> 00:00:25.582
+The browser shows a line break in the file only as a space.
+
+00:00:25.582 --> 00:00:28.140
+If we want a new paragraph, we have to mark it.
+
+00:00:28.840 --> 00:00:32.969
+In this video we'll mark the heading, the paragraphs and a link.
+
+00:00:32.969 --> 00:00:36.710
+We do this in HTML, the language web pages are written in.
+
+00:00:37.310 --> 00:00:40.278
+Before the heading we write h1 in angle brackets.
+
+00:00:40.278 --> 00:00:43.730
+This is the start tag for a heading of the highest level.
+
+00:00:44.330 --> 00:00:47.720
+Now everything is a heading, because we haven't marked where it ends.
+
+00:00:48.120 --> 00:00:52.655
+For that we need an end tag, with a slash before the name. Start tag,
+
+00:00:52.655 --> 00:00:55.810
+text and end tag together are called an element.
+
+00:00:56.710 --> 00:01:00.500
+The salutation is a paragraph. For this we use the element p.
+
+00:01:01.000 --> 00:01:05.348
+The next two sentences are the second paragraph, and the source is the third.
+
+00:01:05.348 --> 00:01:08.510
+Now each one starts on a new line, with space before it.
+
+00:01:09.310 --> 00:01:12.516
+Stefan Zweig Digital should be a link to the website.
+
+00:01:12.516 --> 00:01:14.330
+For this we use the element a.
+
+00:01:15.030 --> 00:01:17.970
+But the page stays the same, because the address is missing.
+
+00:01:18.270 --> 00:01:20.561
+The address goes into an attribute.
+
+00:01:20.561 --> 00:01:25.340
+An attribute adds information to an element, and this one is called href.
+
+00:01:26.440 --> 00:01:30.070
+Now the words are blue and underlined, and a click opens the website.
+
+00:01:30.770 --> 00:01:32.900
+An HTML file also needs a frame.
+
+00:01:32.900 --> 00:01:37.560
+The first line makes the browser follow the HTML standard. Without it,
+
+00:01:37.560 --> 00:01:39.690
+some rules from the 1990s apply.
+
+00:01:40.390 --> 00:01:42.497
+The element html encloses the rest.
+
+00:01:42.497 --> 00:01:46.170
+With the attribute lang we record that the text is in German,
+
+00:01:46.170 --> 00:01:48.940
+so that a program can read it aloud correctly.
+
+00:01:49.640 --> 00:01:53.752
+In the head we describe the page. First comes how the characters are stored,
+
+00:01:53.752 --> 00:01:55.970
+then the title, which appears in the tab.
+
+00:01:56.770 --> 00:01:59.170
+The body contains everything we see on the page.
+
+00:01:59.870 --> 00:02:03.292
+So we have marked the heading, the paragraphs and the link,
+
+00:02:03.292 --> 00:02:05.322
+and nothing runs together any more.
+
+00:02:05.322 --> 00:02:07.990
+The beginning of the letter is now a web page.
+
+00:02:09.090 --> 00:02:10.885
+And here is a question for you.
+
+00:02:10.885 --> 00:02:13.839
+I want a new paragraph to begin at the word Drüben,
+
+00:02:13.839 --> 00:02:15.750
+so I put an empty line before it.
+
+00:02:16.250 --> 00:02:19.640
+But the page stays the same. What do I have to write instead?

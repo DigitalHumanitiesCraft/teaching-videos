@@ -1,0 +1,4 @@
+{
+  "every language": {"TEI": "T E I", "TEI-Datei": "T E I Datei", "XML": "X M L", "HTML": "H T M L", "LLM": "L L M", "LLMs": "L L Ms", "placeName": "Place Name", "persName": "Pers Name", "orgName": "Org Name", "lb": "L B", "letter.html": "letter dot H T M L"},
+  "de": {"Tags": "Tägs", "Start-Tag": "Start-Täg", "End-Tag": "End-Täg", "letter.html": "letter Punkt H T M L"}
+}

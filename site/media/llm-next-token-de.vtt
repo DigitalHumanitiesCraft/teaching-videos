@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:04.500 --> 00:00:06.567
+Unsere Besprechung am Montag fällt aus,
+
+00:00:06.567 --> 00:00:09.270
+und wir schreiben den anderen eine kurze Nachricht.
+
+00:00:09.670 --> 00:00:14.131
+Nach den Wörtern „Wir treffen uns stattdessen am“ hören wir auf zu tippen.
+
+00:00:14.131 --> 00:00:16.060
+Den Rest kann ein LLM schreiben.
+
+00:00:16.760 --> 00:00:18.805
+Den neuen Tag haben wir nicht genannt.
+
+00:00:18.805 --> 00:00:21.550
+Das LLM schreibt wahrscheinlich trotzdem einen hin.
+
+00:00:22.150 --> 00:00:24.930
+In diesem Video schauen wir uns an, wie es dazu kommt.
+
+00:00:25.730 --> 00:00:30.396
+LLM steht für Large Language Model. Wir geben einen Text ein, und es berechnet,
+
+00:00:30.396 --> 00:00:32.640
+was wahrscheinlich als Nächstes kommt.
+
+00:00:33.240 --> 00:00:37.069
+Zuerst wird der Text in Stücke zerlegt. Sie heißen Tokens.
+
+00:00:37.069 --> 00:00:41.030
+Ein Token kann ein Wort sein, ein Teil davon oder ein Punkt.
+
+00:00:42.030 --> 00:00:45.680
+Das LLM hat eine feste Liste mit vielen Tausend Tokens.
+
+00:00:46.180 --> 00:00:49.077
+Für jedes Token auf dieser Liste berechnet es in Prozent,
+
+00:00:49.077 --> 00:00:51.160
+wie wahrscheinlich es als Nächstes kommt.
+
+00:00:51.860 --> 00:00:53.691
+Zusammen ergibt das 100 Prozent.
+
+00:00:53.691 --> 00:00:56.379
+Ganz oben stehen die wahrscheinlichsten Tokens,
+
+00:00:56.379 --> 00:00:58.610
+und das sind hier vor allem Wochentage.
+
+00:01:00.010 --> 00:01:02.084
+Niemand hat diese Zahlen eingegeben.
+
+00:01:02.084 --> 00:01:06.233
+Im Training hat das LLM in sehr viel Text immer wieder das nächste Token
+
+00:01:06.233 --> 00:01:08.480
+vorhergesagt und wurde dabei angepasst.
+
+00:01:09.280 --> 00:01:11.119
+Jetzt wird ein Token ausgewählt.
+
+00:01:11.119 --> 00:01:14.510
+Das Programm rund um das LLM kann immer das oberste nehmen.
+
+00:01:15.010 --> 00:01:18.431
+Oft wird aber gelost, hier zwischen den beiden wahrscheinlichsten.
+
+00:01:18.431 --> 00:01:21.800
+Das oberste kommt dann öfter dran, aber manchmal auch das andere.
+
+00:01:22.800 --> 00:01:25.160
+Das gewählte Token wird an den Text angehängt.
+
+00:01:25.560 --> 00:01:27.754
+Jetzt ist der Text um ein Token länger,
+
+00:01:27.754 --> 00:01:30.680
+und das LLM berechnet alle Wahrscheinlichkeiten neu.
+
+00:01:31.680 --> 00:01:35.915
+So geht es weiter, bis eine festgelegte Länge erreicht ist oder ein Token für
+
+00:01:35.915 --> 00:01:36.960
+das Ende drankommt.
+
+00:01:37.860 --> 00:01:42.005
+Der ganze Text bis dahin heißt Kontext, auch das, was schon angehängt wurde.
+
+00:01:42.005 --> 00:01:44.350
+Von ihm hängen die Wahrscheinlichkeiten ab.
+
+00:01:45.150 --> 00:01:47.296
+Zum Beispiel schreiben wir in die Nachricht,
+
+00:01:47.296 --> 00:01:49.345
+dass ich am Dienstag auf einer Tagung bin.
+
+00:01:49.345 --> 00:01:51.540
+Jetzt ist der Dienstag sehr unwahrscheinlich.
+
+00:01:52.940 --> 00:01:56.978
+Auch mit demselben Kontext kann beim zweiten Mal ein anderes Token gelost
+
+00:01:56.978 --> 00:01:59.190
+werden. Ab da entsteht ein anderer Text.
+
+00:02:00.390 --> 00:02:04.643
+Eine Antwort im Chat entsteht genauso. Unsere Frage steht dann mit im Kontext,
+
+00:02:04.643 --> 00:02:06.770
+und Marken trennen sie von der Antwort.
+
+00:02:07.570 --> 00:02:09.601
+Also noch einmal. Der Text geht hinein,
+
+00:02:09.601 --> 00:02:12.830
+und jedes Token auf der Liste bekommt eine Wahrscheinlichkeit.
+
+00:02:13.130 --> 00:02:16.770
+Eines wird ausgewählt und angehängt, und dann beginnt es von vorne.
+
+00:02:17.770 --> 00:02:22.320
+Zurück zu unserer Nachricht. So hat das LLM sie bei uns fertig geschrieben.
+
+00:02:23.220 --> 00:02:27.356
+Das klingt richtig, aber Tag, Uhrzeit und Raum hat niemand ausgemacht.
+
+00:02:27.356 --> 00:02:31.020
+Sie stehen da, weil sie an dieser Stelle wahrscheinlich waren.
+
+00:02:32.020 --> 00:02:35.930
+Wenn der Tag stimmen muss, schreiben wir das, was wir wissen, in den Kontext.
+
+00:02:36.430 --> 00:02:39.492
+Wir schreiben dazu, dass am Freitag alle Zeit haben.
+
+00:02:39.492 --> 00:02:42.260
+Jetzt liegt der Freitag weit vor allen anderen.
+
+00:02:43.460 --> 00:02:46.930
+Auch das ist nur eine Wahrscheinlichkeit. Deshalb prüfen wir den Tag,
+
+00:02:46.930 --> 00:02:48.690
+bevor wir die Nachricht abschicken.

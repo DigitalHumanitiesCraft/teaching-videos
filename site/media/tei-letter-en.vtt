@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:04.500 --> 00:00:09.939
+On the 4th of January 1935, Stefan Zweig wrote from Nice to Anna Meingast,
+
+00:00:09.939 --> 00:00:11.850
+his secretary in Salzburg.
+
+00:00:12.250 --> 00:00:13.900
+Zweig wrote many letters.
+
+00:00:14.100 --> 00:00:17.028
+If we want to find all the letters he wrote in Nice,
+
+00:00:17.028 --> 00:00:21.420
+we first have to record in the text which word is a place and which is a date.
+
+00:00:21.920 --> 00:00:25.170
+In this video we'll see how that works with TEI.
+
+00:00:25.970 --> 00:00:29.920
+We have the image, the digital facsimile, and we have the text.
+
+00:00:32.120 --> 00:00:33.720
+Let's look at how the letter is built.
+
+00:00:33.920 --> 00:00:38.337
+At the top is the line with place and date, below it the salutation,
+
+00:00:38.337 --> 00:00:40.610
+and then comes the first paragraph.
+
+00:00:41.210 --> 00:00:44.559
+Within these parts we want to capture individual details,
+
+00:00:44.559 --> 00:00:47.320
+for example the place, the date and the person.
+
+00:00:48.320 --> 00:00:52.020
+To do that, we have to turn the raw text into structured data.
+
+00:00:52.520 --> 00:00:56.966
+The de facto standard for this comes from the Text Encoding Initiative,
+
+00:00:56.966 --> 00:00:58.030
+or TEI for short.
+
+00:00:58.430 --> 00:01:02.137
+We use it to annotate the letter in XML, a markup language.
+
+00:01:02.137 --> 00:01:04.650
+That means we put tags around the words.
+
+00:01:06.650 --> 00:01:10.450
+Let's take the date. For this we use the element date.
+
+00:01:10.850 --> 00:01:14.639
+An element begins with a start tag and ends with an end tag.
+
+00:01:14.639 --> 00:01:16.470
+Both stand in angle brackets.
+
+00:01:17.070 --> 00:01:20.500
+Between them, the date stays exactly as it is written in the letter.
+
+00:01:21.300 --> 00:01:23.292
+But a date can be written in many ways,
+
+00:01:23.292 --> 00:01:26.050
+and that makes it hard to compare dates automatically.
+
+00:01:26.450 --> 00:01:31.287
+That's why we normalise it. We also write it in a standard form, with year,
+
+00:01:31.287 --> 00:01:32.190
+month and day.
+
+00:01:32.990 --> 00:01:37.363
+This goes into an attribute. An attribute adds information to an element,
+
+00:01:37.363 --> 00:01:39.040
+and this one is called when.
+
+00:01:40.840 --> 00:01:44.128
+And this is what the beginning of the letter looks like in TEI.
+
+00:01:44.128 --> 00:01:45.850
+Let's go through it step by step.
+
+00:01:46.650 --> 00:01:50.191
+The element opener contains everything that belongs to the opening of the
+
+00:01:50.191 --> 00:01:50.530
+letter.
+
+00:01:51.430 --> 00:01:54.600
+First comes the dateline, the line with place and date.
+
+00:01:55.300 --> 00:01:58.750
+The place goes into placeName, and the date into date.
+
+00:01:59.750 --> 00:02:01.860
+The salutation goes into salute.
+
+00:02:02.760 --> 00:02:06.460
+Meingast is the name of a person, so it goes into persName.
+
+00:02:06.960 --> 00:02:10.437
+The attribute ref points to her entry in the register of persons.
+
+00:02:10.437 --> 00:02:12.630
+That's how we know which person is meant.
+
+00:02:13.730 --> 00:02:17.620
+Then comes the first paragraph. For this we use the element p.
+
+00:02:18.420 --> 00:02:21.928
+The Viking Press is a publisher, so it is an organisation.
+
+00:02:21.928 --> 00:02:23.500
+For that there is orgName.
+
+00:02:24.500 --> 00:02:26.517
+And lb stands for line beginning.
+
+00:02:26.517 --> 00:02:31.224
+It marks where a new line begins in the original. There is no text inside it,
+
+00:02:31.224 --> 00:02:32.630
+so it needs no end tag.
+
+00:02:34.230 --> 00:02:38.039
+So we have marked two things. First, the parts of the letter,
+
+00:02:38.039 --> 00:02:41.162
+and then the details in them, the place, the date,
+
+00:02:41.162 --> 00:02:43.160
+the person and the organisation.
+
+00:02:43.560 --> 00:02:47.767
+If we do this for every letter, we can search for all the letters from Nice,
+
+00:02:47.767 --> 00:02:48.930
+or sort them by date.
+
+00:02:50.830 --> 00:02:52.654
+And here is a question for you.
+
+00:02:52.654 --> 00:02:55.890
+In the first sentence we find the name Conte di Savoia.
+
+00:02:56.290 --> 00:03:00.410
+It sounds like a person, but it is a ship. How would you annotate it?

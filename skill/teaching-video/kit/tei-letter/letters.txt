@@ -1,0 +1,26 @@
+# Letters of Stefan Zweig to Anna Meingast, SZ-SAM/B7, with place and date from their first line. Per line: number | place | date
+# The number 52 is the letter of the film. Number 46 names no place.
+26 | London | 1933-11-13
+27 | London | 1933-11-27
+28 | London | 1934-03-06
+29 | London | 1934-03-24
+31 | London | 1934-04-03
+32 | London | 1934-04-07
+33 | London | 1934-04-14
+34 | London | 1934-04-18
+35 | London | 1934-04-27
+36 | London | 1934-06-14
+37 | London | 1934-06-30
+39 | London | 1934-07-26
+43 | London | 1934-10-12
+44 | London | 1934-10-22
+45 | London | 1934-11-05
+46 |  | 1934-11-07
+47 | London | 1934-11-08
+48 | London | 1934-11-22
+49 | Nice | 1934-12-09
+50 | Nice | 1934-12-20
+51 | Nice | 1935-01-02
+52 | Nice | 1935-01-04
+53 | Nice | 1935-01-05
+56 | Vienna | 1935-03-23

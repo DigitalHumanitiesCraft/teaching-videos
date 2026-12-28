@@ -1,0 +1,27 @@
+# The words in braces are the cues of the scene. They are not spoken and not shown.
+brief | 0.4 | Unsere {meeting}Besprechung am Montag fällt aus, und wir {write}schreiben den anderen eine kurze Nachricht.
+satz | 0.7 | Nach den Wörtern „{we}Wir treffen uns stattdessen am“ hören wir auf zu {stop}tippen. Den Rest kann ein {llm}LLM schreiben.
+problem | 0.6 | Den neuen {day}Tag haben wir nicht genannt. Das {will}LLM schreibt wahrscheinlich trotzdem einen {put}hin.
+ziel | 0.8 | In diesem Video {see}schauen wir uns an, wie es dazu kommt.
+llm | 0.6 | LLM steht für {large}Large {language}Language {model}Model. Wir {give}geben einen {text}Text ein, und es berechnet, was wahrscheinlich als Nächstes kommt.
+token | 1.0 | Zuerst wird der Text in {pieces}Stücke zerlegt. Sie heißen Tokens. Ein Token kann ein {word}Wort sein, ein {part}Teil davon oder ein {stop}Punkt.
+liste | 0.5 | Das LLM hat eine feste {list}Liste mit vielen Tausend Tokens.
+zahl | 0.7 | Für jedes Token auf dieser Liste berechnet es in {probability}Prozent, wie wahrscheinlich es als Nächstes kommt.
+oben | 1.4 | Zusammen ergibt das {100}100 Prozent. Ganz {top}oben stehen die wahrscheinlichsten Tokens, und das sind hier vor allem {days}Wochentage.
+training | 0.8 | Niemand hat diese {numbers}Zahlen eingegeben. Im {training}Training hat das LLM in sehr viel Text immer wieder das nächste Token vorhergesagt und wurde dabei angepasst.
+wahl | 0.5 | Jetzt wird ein Token ausgewählt. Das Programm rund um das LLM kann immer das {top}oberste nehmen.
+los | 1.0 | Oft wird aber {random}gelost, hier zwischen den beiden wahrscheinlichsten. Das {top}oberste kommt dann öfter dran, aber manchmal auch das {another}andere.
+dran | 0.4 | Das gewählte Token wird an den Text {added}angehängt.
+neu | 1.0 | Jetzt ist der Text um ein Token {longer}länger, und das LLM berechnet alle Wahrscheinlichkeiten {again}neu.
+ende | 0.9 | So {goes}geht es weiter, bis eine festgelegte {length}Länge erreicht ist oder ein Token für das {end}Ende drankommt.
+kontext | 0.8 | Der ganze Text bis dahin heißt {context}Kontext, auch das, was schon angehängt wurde. Von ihm hängen die Wahrscheinlichkeiten ab.
+dazu | 1.4 | Zum Beispiel {add}schreiben wir in die Nachricht, dass ich am Dienstag auf einer {conference}Tagung bin. Jetzt ist der {unlikely}Dienstag sehr unwahrscheinlich.
+lauf | 1.2 | Auch mit demselben Kontext kann beim {second}zweiten Mal ein {another}anderes Token gelost werden. Ab {there}da entsteht ein anderer Text.
+chat | 0.8 | Eine Antwort im Chat entsteht {same}genauso. Unsere {question}Frage steht dann mit im Kontext, und Marken trennen sie von der Antwort.
+ganz | 0.3 | Also noch einmal. Der Text {goes}geht hinein, und jedes Token auf der {list}Liste bekommt eine {probability}Wahrscheinlichkeit.
+ganz2 | 1.0 | Eines wird {chosen}ausgewählt und {added}angehängt, und dann beginnt es von {again}vorne.
+fassung | 0.9 | Zurück zu unserer Nachricht. So hat das LLM sie bei uns {finished}fertig geschrieben.
+nutzen | 1.0 | Das klingt richtig, aber {day}Tag, {time}Uhrzeit und {place}Raum hat niemand ausgemacht. Sie stehen da, weil sie an dieser Stelle wahrscheinlich waren.
+stimmt | 0.5 | Wenn der Tag stimmen muss, schreiben wir das, was wir {know}wissen, in den {context}Kontext.
+frei | 1.2 | Wir schreiben dazu, dass am {friday}Freitag alle Zeit haben. Jetzt liegt der {ahead}Freitag weit vor allen anderen.
+quelle | 3.4 | Auch das ist nur eine {probability}Wahrscheinlichkeit. Deshalb {read}prüfen wir den {day}Tag, bevor wir die Nachricht {send}abschicken.

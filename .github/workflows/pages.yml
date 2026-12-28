@@ -1,0 +1,39 @@
+name: Deploy Pages
+
+# Publishes the folder site/ and nothing else. The films come from the release "films", because every new version of a
+# film would stay in the history of Git for good. Requires the Pages source "GitHub Actions" and that release. After a
+# film was replaced in the release, start it by hand.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the films
+        run: gh release download films --dir site/media
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Pack the skill, and stop when anything private or missing is found
+        run: python3 build.py --zip
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

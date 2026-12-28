@@ -1,0 +1,5 @@
+# attached to a release, see knowledge/project.md
+site/media/*.mp4
+site/media/*.zip
+__pycache__/
+.ruff_cache/

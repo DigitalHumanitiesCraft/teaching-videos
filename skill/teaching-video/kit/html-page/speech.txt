@@ -1,0 +1,23 @@
+# name | pause after it in seconds | text
+brief | 0.4 | We want to turn this letter into a web page.
+datei | 0.6 | So we type its beginning into a text file called letter.html.
+dazu | 0.7 | At the top we add a heading, and at the bottom the source, the website Stefan Zweig Digital.
+offen | 0.7 | But when we open the file in a browser, everything runs together.
+umbruch | 0.7 | The browser shows a line break in the file only as a space. If we want a new paragraph, we have to mark it.
+ziel | 0.6 | In this video we'll mark the heading, the paragraphs and a link. We do this in HTML, the language web pages are written in.
+start | 0.6 | Before the heading we write h1 in angle brackets. This is the start tag for a heading of the highest level.
+alles | 0.4 | Now everything is a heading, because we haven't marked where it ends.
+ende | 0.9 | For that we need an end tag, with a slash before the name. Start tag, text and end tag together are called an element.
+absatz | 0.5 | The salutation is a paragraph. For this we use the element p.
+absatz2 | 0.8 | The next two sentences are the second paragraph, and the source is the third. Now each one starts on a new line, with space before it.
+link | 0.7 | Stefan Zweig Digital should be a link to the website. For this we use the element a.
+fehlt | 0.3 | But the page stays the same, because the address is missing.
+attribut | 1.1 | The address goes into an attribute. An attribute adds information to an element, and this one is called href.
+blau | 0.7 | Now the words are blue and underlined, and a click opens the website.
+rahmen | 0.7 | An HTML file also needs a frame. The first line makes the browser follow the HTML standard. Without it, some rules from the 1990s apply.
+html | 0.7 | The element html encloses the rest. With the attribute lang we record that the text is in German, so that a program can read it aloud correctly.
+head | 0.8 | In the head we describe the page. First comes how the characters are stored, then the title, which appears in the tab.
+body | 0.7 | The body contains everything we see on the page.
+fertig | 1.1 | So we have marked the heading, the paragraphs and the link, and nothing runs together any more. The beginning of the letter is now a web page.
+frage | 0.5 | And here is a question for you. I want a new paragraph to begin at the word Drüben, so I put an empty line before it.
+frage2 | 2.0 | But the page stays the same. What do I have to write instead?

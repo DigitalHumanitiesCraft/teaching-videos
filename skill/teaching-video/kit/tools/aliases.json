@@ -1,0 +1,4 @@
+{
+ "same": {"normalize": "normalise", "organization": "organisation", "normalized": "normalised", "license": "licence", "nies": "nice"},
+ "join": {"t e i": "tei", "place name": "placename", "purse name": "persname", "pers name": "persname", "org name": "orgname", "date line": "dateline", "l b": "lb", "mein gast": "meingast", "cc by": "ccby", "c c by": "ccby"}
+}

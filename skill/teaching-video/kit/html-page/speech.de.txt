@@ -1,0 +1,23 @@
+# Name | Pause danach in Sekunden | Text
+brief | 0.4 | Aus diesem Brief soll eine Webseite werden.
+datei | 0.6 | Dafür {type}tippen wir den Anfang in eine {text}Textdatei mit dem Namen letter.html.
+dazu | 0.7 | Oben kommt eine {heading}Überschrift dazu und unten die {source}Quelle, die Website Stefan Zweig Digital.
+offen | 0.7 | Jetzt {open}öffnen wir die Datei im {browser}Browser, aber dort läuft alles ineinander.
+umbruch | 0.7 | Einen {line}Zeilenumbruch in der Datei zeigt der Browser {only}nur als Leerzeichen. Wenn wir einen neuen Absatz wollen, müssen wir ihn markieren.
+ziel | 0.6 | In diesem Video markieren wir die {heading}Überschrift, die {paragraphs}Absätze und einen {link}Link. Das machen wir in HTML, der Sprache, in der Webseiten geschrieben sind.
+start | 0.6 | Vor die Überschrift schreiben wir h1 in spitzen Klammern. Das ist das Start-Tag für eine Überschrift der obersten Ebene.
+alles | 0.4 | Jetzt ist {everything}alles eine Überschrift, weil wir noch nicht markiert haben, wo sie aufhört.
+ende | 0.9 | Dafür brauchen wir ein {end}End-Tag, mit einem {slash}Schrägstrich vor dem Namen. Start-Tag, Text und End-Tag zusammen nennt man ein {element}Element.
+absatz | 0.5 | Die Anrede ist ein {paragraph}Absatz. Dafür verwenden wir das Element p.
+absatz2 | 0.8 | Die nächsten zwei Sätze sind der {second}zweite Absatz, und die {source}Quelle ist der dritte. Jetzt beginnt {each}jeder Absatz in einer neuen Zeile, mit etwas Platz davor.
+link | 0.7 | Stefan Zweig Digital soll ein Link zur Website werden. Dafür verwenden wir das {element}Element a.
+fehlt | 0.3 | Auf der Seite ändert sich aber nichts, weil die {address}Adresse noch fehlt.
+attribut | 1.1 | Die Adresse kommt in ein {attribute}Attribut. Mit einem Attribut ergänzen wir eine Angabe zu einem Element, und dieses hier {called}heißt href.
+blau | 0.7 | Jetzt sind die Wörter blau und unterstrichen, und mit einem {click}Klick öffnen wir die Website.
+rahmen | 0.7 | Dazu kommt noch ein Rahmen. Mit der {first}ersten Zeile hält sich der Browser an den HTML-Standard. Ohne sie gelten zum Teil Regeln aus den 1990er-Jahren.
+html | 0.7 | Das Element html umschließt den Rest. Mit dem Attribut lang geben wir die Sprache an, hier Deutsch, damit ein Programm den Text richtig vorlesen kann.
+head | 0.8 | Im head {describe}beschreiben wir die Seite. Zuerst steht dort, wie die Zeichen gespeichert sind, danach kommt der {title}Titel, der oben im {appears}Tab erscheint.
+body | 0.7 | Im body steht alles, was wir auf der Seite sehen.
+fertig | 1.1 | Wir haben also die {heading}Überschrift, die {paragraphs}Absätze und den {link}Link markiert, und nichts läuft mehr ineinander. Der Anfang des Briefs ist jetzt eine Webseite.
+frage | 0.5 | Und hier ist eine Frage an dich. Beim Wort Drüben soll ein neuer Absatz beginnen, also lasse ich davor eine Zeile {empty}leer.
+frage2 | 2.0 | Auf der Seite ändert sich aber {stays}nichts. Was muss ich {instead}stattdessen schreiben?

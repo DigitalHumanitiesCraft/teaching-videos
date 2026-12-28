@@ -1,0 +1,33 @@
+# German text of the first film, line for line with speech.txt. {word} stands before the German word at which the scene expects the
+# English one. Per line: name | pause after it in seconds | text
+brief | 0.4 | Am {4th}4. Jänner 1935 schrieb Stefan Zweig in {nice}Nizza {to}an Anna {meingast}Meingast, seine Sekretärin in Salzburg.
+viele | 0.2 | Zweig hat {many}viele Briefe geschrieben.
+ziel | 0.5 | Wenn wir alle Briefe finden wollen, die er in Nizza {wrote}geschrieben hat, {have}müssen wir zuerst im Text festhalten, welches Wort ein {place}Ort ist und welches ein {date}Datum.
+ziel2 | 0.8 | In diesem Video sehen wir uns an, wie das mit TEI {works}geht.
+haben | 2.2 | Wir haben das Bild, also das digitale Faksimile, und wir haben den {text}Text.
+aufbau | 0.2 | Schauen wir uns an, wie der Brief aufgebaut ist.
+teile | 0.6 | Oben steht die {line}Zeile mit Ort und Datum, darunter die {salutation}Anrede, und dann kommt der {first}erste Absatz.
+angaben | 1.0 | In diesen Teilen wollen wir einzelne Angaben {capture}erfassen, zum Beispiel den {place}Ort, das {date}Datum und die {person}Person.
+daten | 0.5 | Dafür müssen wir den rohen Text in {structured}strukturierte Daten überführen.
+tei | 0.4 | Der De-facto-Standard dafür kommt von der {text}Text {encoding}Encoding {initiative}Initiative, kurz TEI.
+xml | 2.0 | Damit annotieren wir den Brief in XML, einer {markup}Markup-Sprache. Das heißt, wir {put}setzen {tags}Tags um die Wörter.
+date | 0.4 | Nehmen wir das Datum. Dafür {use}verwenden wir das Element date.
+element | 0.6 | Ein Element beginnt mit einem {start}Start-Tag und endet mit einem {end}End-Tag. Beide stehen in {angle}spitzen Klammern.
+wortlaut | 0.8 | Dazwischen {stays}bleibt das Datum genau so, wie es im Brief steht.
+maschine | 0.4 | Ein Datum kann man aber auf {many}viele Arten schreiben, und dann lässt es sich schwer automatisch vergleichen.
+normal | 0.8 | Deshalb normalisieren wir es. Wir schreiben es zusätzlich in einer {standard}einheitlichen Form, mit {year}Jahr, {month}Monat und {day}Tag.
+attribut | 1.8 | Diese Form kommt in ein {attribute}Attribut. Mit einem Attribut ergänzen wir eine Angabe zu einem Element, und dieses hier {called}heißt when.
+ganz | 0.8 | Und so sieht der Anfang des Briefes in TEI aus. Gehen wir ihn Schritt für Schritt durch.
+opener | 0.9 | Im Element {opener}opener steht alles, was zur Eröffnung des Briefes gehört.
+dateline | 0.7 | Zuerst kommt die {dateline}dateline, die Zeile mit Ort und Datum.
+ort | 1.0 | Der Ort steht in {placename}placeName {and}und das Datum in date.
+salute | 0.9 | Die Anrede steht in {salute}salute.
+person | 0.5 | Meingast ist der Name einer Person, deshalb steht er in persName.
+ref | 1.1 | Das Attribut ref {points}verweist auf ihren {entry}Eintrag im Personenregister. So wissen wir, welche Person gemeint ist.
+absatz | 0.8 | Dann kommt der erste Absatz. Dafür verwenden wir das {element}Element p.
+org | 1.0 | Die Viking Press ist ein Verlag, also eine Organisation. Dafür gibt es orgName.
+lb | 1.6 | Und {lb}lb steht für line beginning. Damit markieren wir, wo im Original eine neue Zeile beginnt. Es steht kein Text darin, deshalb braucht es kein End-Tag.
+fazit | 0.4 | Wir haben also zweierlei markiert. Zuerst die {parts}Teile des Briefes und dann die {details}Angaben darin, den {place}Ort, das {date}Datum, die {person}Person und die {organisation}Organisation.
+nutzen | 1.9 | Wenn wir das bei {every}jedem Brief machen, können wir alle Briefe aus {nice}Nizza suchen oder sie nach dem Datum {sort}sortieren.
+frage | 0.4 | Und jetzt eine Frage an dich. Im ersten Satz steht der Name {conte}Conte di Savoia.
+frage2 | 2.5 | Er klingt nach einer Person, ist aber ein Schiff. {how}Wie würdest du ihn annotieren?

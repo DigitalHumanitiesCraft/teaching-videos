@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:04.500 --> 00:00:08.390
+Wir haben diesen Brief als TEI-Datei und wollen damit forschen.
+
+00:00:08.790 --> 00:00:12.946
+Der Text des Briefs ist nur ein Teil der Datei. Davor steht der Header,
+
+00:00:12.946 --> 00:00:15.170
+und dort beschreiben wir das Dokument.
+
+00:00:15.970 --> 00:00:19.493
+Das brauchen wir, weil im Brief nicht alles steht. Dass er am 4.
+
+00:00:19.493 --> 00:00:22.630
+Jänner in Nizza geschrieben wurde, können wir dort lesen.
+
+00:00:23.030 --> 00:00:25.956
+Wir finden dort aber nicht, in welchem Archiv er liegt,
+
+00:00:25.956 --> 00:00:29.840
+wer diese Datei veröffentlicht hat und ob wir sie weiterverwenden dürfen.
+
+00:00:30.240 --> 00:00:33.750
+Deshalb hat jede TEI-Datei einen teiHeader.
+
+00:00:34.250 --> 00:00:38.040
+In diesem Video schauen wir uns an, was wir dort bei einem Brief eintragen.
+
+00:00:39.040 --> 00:00:42.836
+Der erste Teil heißt fileDesc, kurz für file description.
+
+00:00:42.836 --> 00:00:44.900
+Hier beschreiben wir die Datei.
+
+00:00:45.400 --> 00:00:47.220
+Drei Elemente müssen darin vorkommen.
+
+00:00:47.620 --> 00:00:51.660
+Das erste ist das title statement. Dort steht der Titel der Datei.
+
+00:00:52.260 --> 00:00:55.600
+Im publication statement steht, wer die Datei veröffentlicht.
+
+00:00:55.600 --> 00:00:57.900
+Auch die Lizenz schreiben wir hier hinein.
+
+00:00:58.300 --> 00:01:02.703
+Hier ist es CC BY. Also dürfen alle die Datei weiterverwenden,
+
+00:01:02.703 --> 00:01:05.330
+wenn sie angeben, von wem sie stammt.
+
+00:01:06.030 --> 00:01:09.747
+Das dritte Element ist sourceDesc, die Beschreibung der Quelle.
+
+00:01:09.747 --> 00:01:11.930
+Damit kommen wir zurück zum Original.
+
+00:01:12.330 --> 00:01:16.878
+Wir nennen das Archiv, hier das Literaturarchiv Salzburg, und die Signatur,
+
+00:01:16.878 --> 00:01:18.940
+mit der man den Brief dort findet.
+
+00:01:20.140 --> 00:01:24.260
+Bei Briefen ist noch ein zweiter Teil sehr nützlich, und der heißt profileDesc.
+
+00:01:24.760 --> 00:01:29.300
+Darin verwenden wir das Element correspDesc, die Beschreibung der Korrespondenz.
+
+00:01:29.800 --> 00:01:32.417
+Ein Brief wird abgeschickt, und er kommt an.
+
+00:01:32.417 --> 00:01:35.450
+Für beides schreiben wir eine eigene correspAction.
+
+00:01:36.350 --> 00:01:40.375
+Nehmen wir die erste, sie hat den type sent. Hier schreiben wir,
+
+00:01:40.375 --> 00:01:43.080
+wer den Brief abgeschickt hat, wo und wann.
+
+00:01:43.480 --> 00:01:49.000
+Das sind Stefan Zweig, Nizza und das Datum, normalisiert in der Form Jahr,
+
+00:01:49.000 --> 00:01:49.820
+Monat, Tag.
+
+00:01:50.620 --> 00:01:53.909
+Die zweite hat den type received. Hier schreiben wir,
+
+00:01:53.909 --> 00:01:57.260
+wer den Brief bekommen hat, und das ist Anna Meingast.
+
+00:01:58.460 --> 00:02:02.573
+Jetzt könnte man sagen, dass wir Ort und Datum schon im Brief ausgezeichnet
+
+00:02:02.573 --> 00:02:03.560
+haben. Das stimmt.
+
+00:02:03.960 --> 00:02:07.870
+Aber im Header stehen diese Angaben bei jedem Brief an derselben Stelle.
+
+00:02:08.370 --> 00:02:11.414
+So können wir in einer ganzen Sammlung suchen.
+
+00:02:11.414 --> 00:02:14.856
+Wir finden alle Briefe aus Nizza oder alle Menschen,
+
+00:02:14.856 --> 00:02:17.040
+denen Zweig 1935 geschrieben hat.
+
+00:02:17.640 --> 00:02:21.035
+Viele Editionen veröffentlichen diese Angaben zu ihren Briefen.
+
+00:02:21.035 --> 00:02:24.321
+Deshalb können wir auch über mehrere Editionen hinweg suchen,
+
+00:02:24.321 --> 00:02:26.800
+zum Beispiel mit dem Webservice correspSearch.
+
+00:02:27.800 --> 00:02:33.187
+In fileDesc beschreiben wir also die Datei und ihre Quelle, und in correspDesc,
+
+00:02:33.187 --> 00:02:35.710
+wer wem geschrieben hat, wo und wann.

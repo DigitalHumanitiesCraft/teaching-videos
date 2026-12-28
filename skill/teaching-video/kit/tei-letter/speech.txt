@@ -1,0 +1,32 @@
+# First film of „Understanding TEI“. Per line: name | pause after it in seconds | text
+brief | 0.4 | On the 4th of January 1935, Stefan Zweig wrote from Nice to Anna Meingast, his secretary in Salzburg.
+viele | 0.2 | Zweig wrote many letters.
+ziel | 0.5 | If we want to find all the letters he wrote in Nice, we first have to record in the text which word is a place and which is a date.
+ziel2 | 0.8 | In this video we'll see how that works with TEI.
+haben | 2.2 | We have the image, the digital facsimile, and we have the text.
+aufbau | 0.2 | Let's look at how the letter is built.
+teile | 0.6 | At the top is the line with place and date, below it the salutation, and then comes the first paragraph.
+angaben | 1.0 | Within these parts we want to capture individual details, for example the place, the date and the person.
+daten | 0.5 | To do that, we have to turn the raw text into structured data.
+tei | 0.4 | The de facto standard for this comes from the Text Encoding Initiative, or TEI for short.
+xml | 2.0 | We use it to annotate the letter in XML, a markup language. That means we put tags around the words.
+date | 0.4 | Let's take the date. For this we use the element date.
+element | 0.6 | An element begins with a start tag and ends with an end tag. Both stand in angle brackets.
+wortlaut | 0.8 | Between them, the date stays exactly as it is written in the letter.
+maschine | 0.4 | But a date can be written in many ways, and that makes it hard to compare dates automatically.
+normal | 0.8 | That's why we normalise it. We also write it in a standard form, with year, month and day.
+attribut | 1.8 | This goes into an attribute. An attribute adds information to an element, and this one is called when.
+ganz | 0.8 | And this is what the beginning of the letter looks like in TEI. Let's go through it step by step.
+opener | 0.9 | The element opener contains everything that belongs to the opening of the letter.
+dateline | 0.7 | First comes the dateline, the line with place and date.
+ort | 1.0 | The place goes into placeName, and the date into date.
+salute | 0.9 | The salutation goes into salute.
+person | 0.5 | Meingast is the name of a person, so it goes into persName.
+ref | 1.1 | The attribute ref points to her entry in the register of persons. That's how we know which person is meant.
+absatz | 0.8 | Then comes the first paragraph. For this we use the element p.
+org | 1.0 | The Viking Press is a publisher, so it is an organisation. For that there is orgName.
+lb | 1.6 | And lb stands for line beginning. It marks where a new line begins in the original. There is no text inside it, so it needs no end tag.
+fazit | 0.4 | So we have marked two things. First, the parts of the letter, and then the details in them, the place, the date, the person and the organisation.
+nutzen | 1.9 | If we do this for every letter, we can search for all the letters from Nice, or sort them by date.
+frage | 0.4 | And here is a question for you. In the first sentence we find the name Conte di Savoia.
+frage2 | 2.5 | It sounds like a person, but it is a ship. How would you annotate it?

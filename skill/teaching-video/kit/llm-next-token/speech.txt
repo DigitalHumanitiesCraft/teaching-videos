@@ -1,0 +1,27 @@
+# name | pause after it in seconds | text
+brief | 0.4 | Our meeting on Monday is cancelled, and we write a short message to the others.
+satz | 0.7 | After the words “We will meet on”, we stop typing. An LLM can write the rest.
+problem | 0.6 | We haven't given the new day. The LLM will probably put one in anyway.
+ziel | 0.8 | In this video we'll see how that happens.
+llm | 0.6 | LLM stands for large language model. We give it a text, and it calculates what is likely to come next.
+token | 1.0 | First, the text is cut into pieces. We call them tokens. A token can be a word, part of a word or a full stop.
+liste | 0.5 | The LLM has a fixed list of many thousands of tokens.
+zahl | 0.7 | For every token on this list, it calculates a probability, a number for how likely this token is to come next.
+oben | 1.4 | Together they make 100 percent. At the top are the most likely ones, and here they are mostly days of the week.
+training | 0.8 | Nobody entered these numbers. In training, the LLM predicted the next token again and again in a huge amount of text, and was adjusted along the way.
+wahl | 0.5 | Now one token is chosen. The program around the LLM can always take the top one.
+los | 1.0 | Often it draws at random, here between the two most likely ones. The top one comes up more often, but sometimes it's another one.
+dran | 0.4 | The chosen token is added to the text.
+neu | 1.0 | Now the text is one token longer, and the LLM calculates all probabilities again.
+ende | 0.9 | This goes on until a set length is reached, or a token comes up that marks the end.
+kontext | 0.8 | The whole text so far is called the context, including what has been added. The probabilities depend on it.
+dazu | 1.4 | For example, we add to the message that I am at a conference on Tuesday. Now Tuesday is very unlikely.
+lauf | 1.2 | With the same context, a second run can draw another token. From there on, the text is different.
+chat | 0.8 | An answer in a chat is made the same way. Our question is then part of the context, and marks separate it from the answer.
+ganz | 0.3 | So once more. The text goes in, and every token on the list gets a probability.
+ganz2 | 1.0 | One is chosen and added, and then it starts again.
+fassung | 0.9 | Back to our message. This is how the LLM finished it in our run.
+nutzen | 1.0 | It sounds right, but nobody agreed on this day or this time. They are there because they were likely at this point.
+stimmt | 0.5 | If the day has to be right, we write what we know into the context.
+frei | 1.2 | We add that everyone is free on Friday. Now Friday is far ahead of all the others.
+quelle | 3.4 | This is still only a probability. So we {read}check the day before we send the message.

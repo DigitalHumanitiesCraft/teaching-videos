@@ -1,0 +1,114 @@
+{
+  "repository": "https://github.com/DigitalHumanitiesCraft/teaching-videos",
+  "address": "https://dhcraft.org/teaching-videos/",
+  "films": [
+    {
+      "slug": "tei-letter",
+      "series": {
+        "en": "Understanding TEI",
+        "de": "TEI verstehen"
+      },
+      "preview": "viele",
+      "opening": [
+        "brief",
+        "ziel"
+      ],
+      "versions": {
+        "en": {
+          "title": "A Letter in TEI",
+          "question": "How do we mark places and dates in a letter in the format of the Text Encoding Initiative (TEI)?",
+          "file": "Understanding TEI, A Letter in TEI.mp4",
+          "poster": "brief",
+          "silent": false,
+          "seconds": 190.9
+        },
+        "de": {
+          "title": "Ein Brief in TEI",
+          "question": "Wie zeichnen wir Orte und Datumsangaben in einem Brief im Format der Text Encoding Initiative (TEI) aus?",
+          "file": "TEI verstehen, Ein Brief in TEI.mp4",
+          "poster": "brief",
+          "silent": false,
+          "seconds": 191.1
+        }
+      }
+    },
+    {
+      "slug": "llm-next-token",
+      "series": {
+        "en": "How LLMs Work",
+        "de": "Wie LLMs funktionieren"
+      },
+      "preview": "wahl",
+      "versions": {
+        "en": {
+          "title": "Predicting the Next Token",
+          "question": "How does a large language model (LLM) finish a message that we have begun?",
+          "file": "How LLMs Work, Predicting the Next Token.mp4",
+          "poster": "oben",
+          "silent": false,
+          "seconds": 174.4
+        },
+        "de": {
+          "title": "Das nächste Token vorhersagen",
+          "question": "Wie schreibt ein Large Language Model (LLM) eine Nachricht weiter, die wir begonnen haben?",
+          "file": "Wie LLMs funktionieren, Das nächste Token vorhersagen.mp4",
+          "poster": "oben",
+          "silent": false,
+          "seconds": 180.1
+        }
+      }
+    },
+    {
+      "slug": "html-page",
+      "series": {
+        "en": "Web Development",
+        "de": "Webentwicklung"
+      },
+      "preview": "alles",
+      "versions": {
+        "en": {
+          "title": "A Page in HTML",
+          "question": "How does the text of a letter become a web page?",
+          "file": "Web Development, A Page in HTML.mp4",
+          "poster": "blau",
+          "silent": false,
+          "seconds": 149.6
+        },
+        "de": {
+          "title": "Eine Seite in HTML",
+          "question": "Wie wird aus dem Text eines Briefs eine Webseite?",
+          "file": "Webentwicklung, Eine Seite in HTML.mp4",
+          "poster": "blau",
+          "silent": false,
+          "seconds": 163.0
+        }
+      }
+    },
+    {
+      "slug": "tei-header",
+      "series": {
+        "en": "Understanding TEI",
+        "de": "TEI verstehen"
+      },
+      "preview": "actions",
+      "versions": {
+        "en": {
+          "title": "The TEI Header",
+          "question": "Where in a TEI file do we write who sent the letter to whom and who may reuse the file?",
+          "file": "Understanding TEI, The TEI Header.mp4",
+          "poster": "recap",
+          "silent": false,
+          "seconds": 150.1
+        },
+        "de": {
+          "title": "Der TEI-Header",
+          "question": "Wo steht in einer TEI-Datei, wer den Brief an wen geschickt hat und wer die Datei weiterverwenden darf?",
+          "file": "TEI verstehen, Der TEI-Header.mp4",
+          "poster": "recap",
+          "silent": false,
+          "seconds": 166.9
+        }
+      }
+    }
+  ]
+}
