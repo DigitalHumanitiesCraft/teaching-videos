@@ -1,5 +1,5 @@
 // Who makes the films. Fill this in before your first own film. It is the only file to change for your name and logo.
-// Colours and fonts are those of Digital Humanities Craft. You may keep them, or add a look of your own in styles.js.
+// Colours and fonts are those of Digital Humanities Craft. You may keep them, or change them in look.js.
 import { tr } from './lang.js'; // tr(English, German) for films in two languages
 /** Address of the logo, for example '/images/logo.png' in this folder, or null for none. PNG, JPG or WebP, an SVG cannot be drawn. */
 export const MARK = null;

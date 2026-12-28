@@ -81,12 +81,6 @@ def tick(low, high, decay, length=0.09):
     return x / np.abs(x).max()
 
 
-def bell(notes, length=2.6):
-    t = np.arange(int(length * SR)) / SR
-    x = sum(np.sin(2 * np.pi * 440 * 2 ** ((m - 69) / 12) * t) * np.exp(-t * 2.2) for m in notes) * np.minimum(1, t / 0.01)
-    return x / np.abs(x).max()
-
-
 if music:
     first, last = plan["lines"][0]["start"], plan["lines"][-1]["end"]
     theme = decode("-i", music, channels=2).reshape(-1, 2)
@@ -110,7 +104,7 @@ else:
     ground = band(ground, 900, "low") / np.abs(ground).max()
     mix += ground * fade[:, None] * 0.035
 make = {"click": lambda: (tick(900, 5200, 95), 0.09), "key": lambda: (tick(350, 3000, 62), 0.12), "type": lambda: (tick(700 + rng.uniform(0, 500), 4200, 105), 0.05),
-        "wheel": lambda: (tick(1500, 6000, 170, 0.04), 0.03), "turn": lambda: (bell([74, 81]), 0.1), "title": lambda: (bell([62, 69, 78]), 0.1)}
+        "wheel": lambda: (tick(1500, 6000, 170, 0.04), 0.03)}
 for at, kind in plan["events"]:
     x, gain = make[kind]()
     put(x, at, gain)

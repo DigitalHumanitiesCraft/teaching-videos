@@ -39,8 +39,9 @@ export function credits(t, { g, ease, alpha, look, images, voiced, music }, from
 /** Smaller copies of a large picture. The browser takes the fitting one, so fine print does not flicker while the view moves. */
 export function levels(canvas) {
   const all = [canvas]; while (all.at(-1).width > 500) { const last = all.at(-1), c = new OffscreenCanvas(Math.ceil(last.width / 2), Math.ceil(last.height / 2)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(last, 0, 0, c.width, c.height); all.push(c); }
-  /** Draws the picture at `scale` screen pixels for each pixel of the original. */
-  return (g, scale, x, y, w, h) => { const i = Math.max(0, Math.min(all.length - 1, Math.floor(Math.log2(1 / scale) + 0.35))); g.drawImage(all[i], x, y, w, h); };
+  const at = (scale) => all[Math.max(0, Math.min(all.length - 1, Math.floor(Math.log2(1 / scale) + 0.35)))];
+  /** Draws the picture at `scale` screen pixels for each pixel of the original. `.at(scale)` gives the copy it takes. */
+  return Object.assign((g, scale, x, y, w, h) => g.drawImage(at(scale), x, y, w, h), { at });
 }
 
 /** Marks a place like a highlighter that is drawn from left to right. */

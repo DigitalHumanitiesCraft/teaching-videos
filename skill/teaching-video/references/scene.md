@@ -7,7 +7,7 @@ import { LEAD_IN, CREDITS, AI, MARK, MAKERS, title, credits } from '/studio/dhcr
 import { scene } from './scene.js';
 
 export const film = {
-  type: 'tutorial', style: 'dhcraft', recorded: false, lead: LEAD_IN, ai: AI,
+  recorded: false, lead: LEAD_IN, ai: AI,
   build: ({ L, total }) => {
     const end = total + CREDITS, { images, prepare, draw } = scene({ L, total });
     return { end, images: { ...images, mark: MARK }, prepare, credits: total - 0.6, scenes: [{ from: 0, to: end, draw(t, kit) {
@@ -30,7 +30,7 @@ export const film = {
 
 The picture is 1920 x 1080 units, whatever size is rendered. `kit` holds
 
-- `g`, the canvas context, `images`, `made`, and `look` with the colours and fonts of the style,
+- `g`, the canvas context, `images`, `made`, and `look` with the colours and fonts,
 - `ease(t, a, b)`, which runs softly from 0 at `a` to 1 at `b` and is the base of every movement,
 - `shown(t, a, b, fade)`, 1 between `a` and `b` with soft edges,
 - `alpha(value, fn)`, which draws `fn` with this opacity and skips it at 0,
@@ -60,6 +60,6 @@ The scene waits for the words of `speech.txt`. In the other text the mark `{cue}
 - When details matter, ask for few moments, so that each picture on the sheet stays large. A new sheet of moments replaces the one before.
 - In a drawn scene `check` reports a missing cue word and a caption that is too long or too short. Everything else has to be seen on the sheet, small text, two texts that overlap, a line through a number, or a closing question whose answer is still in the picture. Highlighted places, camera moves and clicks are checked only in a film that hands them to the engine as `rings`, `camera` and `pointer`, as films of a tool's screen do.
 
-## Other looks
+## Another look
 
-`studio/styles.js` holds the styles. A new one is a further entry with the same fields. A style with `full: true` fills the picture.
+`studio/look.js` holds colours, fonts and corners, `studio/dhcraft.js` title, credits and hues, `studio/brand.js` name and logo. Change them there, and every film follows.

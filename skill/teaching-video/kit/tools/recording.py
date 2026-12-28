@@ -1,4 +1,4 @@
-"""Put a whole recording of a film's text, for example from Suno, in the place of the generated voice.
+"""Take in a recording of a film's text, read aloud or generated.
 
     uv run --no-project --with faster-whisper --with numpy \
         python -X utf8 tools/recording.py <film> <part 1> [<part 2> ...] [--language=en] [--compare] [--lines name,name] [--voice=warm]

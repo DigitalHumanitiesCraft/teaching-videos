@@ -1,8 +1,8 @@
-// node studio/run.mjs check  <film>            the rules of the type, also with a slower and a faster voice
+// node studio/run.mjs check  <film>            finds faults that spoil a film, also with a slower and a faster voice
 // node studio/run.mjs stills <film> [t ...]    contact sheet into out/<film>/, without times one still for each line
 // node studio/run.mjs film   <film>            the film with sound
 // node studio/run.mjs sound  <film>            sound.wav mixed again, and laid into the finished film if its pictures still have the same times
-// Options: --lang=<language> (reads speech.<language>.txt)  --style=<style>  --stretch=<factor>  --captions=0|1  --silent (as if no voice had been recorded)  --keep (stills in full size, each kept as a file)
+// Options: --lang=<language> (reads speech.<language>.txt)  --stretch=<factor>  --captions=0|1  --silent (as if no voice had been recorded)  --keep (stills in full size, each kept as a file)
 import { createServer } from 'node:http';
 import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
@@ -17,9 +17,9 @@ const find = (what, ...places) => places.map((p) => resolve(root, p)).find((p) =
 const { chromium } = await import(pathToFileURL(find('playwright', 'node_modules/playwright/index.mjs')));
 const three = resolve(find('three', 'node_modules/three/build/three.module.js'), '..'), brand = root, FPS = 60;
 const [mode, film, ...rest] = process.argv.slice(2), options = rest.filter((a) => a.startsWith('--')).map((a) => (a === '--silent' ? 'silent=1' : a === '--keep' ? 'keep=1' : a.slice(2))), times = rest.filter((a) => !a.startsWith('--')).map(Number);
-if (!['check', 'stills', 'film', 'sound'].includes(mode) || !film || !existsSync(join(root, film, 'film.js'))) { console.log('check|stills|film|sound <film> [--style=] [--stretch=] [--captions=]'); process.exit(2); }
-const given = (name) => options.find((o) => o.startsWith(`${name}=`))?.slice(name.length + 1), style = given('style'), version = given('lang') ? `${film}-${given('lang')}` : film;
-const out = join(root, 'out', version), label = style ? `${version}-${style}` : version;
+if (!['check', 'stills', 'film', 'sound'].includes(mode) || !film || !existsSync(join(root, film, 'film.js'))) { console.log('check|stills|film|sound <film> [--lang=] [--stretch=] [--captions=]'); process.exit(2); }
+const given = (name) => options.find((o) => o.startsWith(`${name}=`))?.slice(name.length + 1), version = given('lang') ? `${film}-${given('lang')}` : film;
+const out = join(root, 'out', version);
 await mkdir(out, { recursive: true });
 const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), heardAs = ['-ar', '48000', '-c:a', 'aac', '-b:a', '192k'];
 const kinds = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -51,11 +51,11 @@ if (mode === 'check') {
 } else if (mode === 'stills') {
   const keep = given('keep'), page = await open(keep ? 1920 : 1280), list = times.length ? times : (await page.evaluate('lines')).map((l) => l.end - 0.15), files = [];
   for (const [i, t] of list.entries()) { files.push(join(out, `s${String(i).padStart(2, '0')}.jpg`)); await writeFile(files.at(-1), await frame(page, t)); }
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(out, 's%02d.jpg'), '-vf', `scale=960:-1,tile=2x${Math.ceil(list.length / 2)}:padding=6`, '-frames:v', '1', join(out, `${label}-sheet.jpg`)]);
-  if (!keep) await Promise.all(files.map((f) => rm(f))); console.log(`${list.map((t) => t.toFixed(1)).join(' ')} -> out/${version}/${label}-sheet.jpg`); await stop();
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(out, 's%02d.jpg'), '-vf', `scale=960:-1,tile=2x${Math.ceil(list.length / 2)}:padding=6`, '-frames:v', '1', join(out, `${version}-sheet.jpg`)]);
+  if (!keep) await Promise.all(files.map((f) => rm(f))); console.log(`${list.map((t) => t.toFixed(1)).join(' ')} -> out/${version}/${version}-sheet.jpg`); await stop();
 } else if (mode === 'sound') {
   // After a new recording the times are others than those of the pictures, and the two must not be joined.
-  const now = await plan(await open(320)), same = existsSync(PLAN) && (await readFile(PLAN, 'utf8')) === now, done = join(out, `${label}.mp4`), fresh = join(out, `${label}.new.mp4`);
+  const now = await plan(await open(320)), same = existsSync(PLAN) && (await readFile(PLAN, 'utf8')) === now, done = join(out, `${version}.mp4`), fresh = join(out, `${version}.new.mp4`);
   await writeFile(PLAN, now); if ((await once(mix(), 'close'))[0]) throw new Error('no sound');
   if (same && existsSync(done)) {
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', done, '-i', join(out, 'sound.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', ...heardAs, '-shortest', '-movflags', '+faststart', fresh]);
@@ -67,7 +67,7 @@ if (mode === 'check') {
   const nvidia = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=s=640x360:d=0.1', '-c:v', 'h264_nvenc', '-f', 'null', '-']).status === 0;
   const encoder = nvidia ? ['h264_nvenc', '-preset', 'p6', '-rc', 'vbr', '-cq', '21', '-b:v', '0'] : ['libx264', '-preset', 'medium', '-crf', '19'];
   const started = Date.now(), first = await open(1920), end = await first.evaluate('END'), bad = await first.evaluate('check()'); if (bad.length) { console.log(bad.join('\n')); await stop(1); process.exit(1); }
-  const voiced = await first.evaluate('voiced'), total = Math.round(end * FPS), half = Math.ceil(total / 2), parts = [0, 1].map((n) => join(out, `${label}.part${n}.mp4`));
+  const voiced = await first.evaluate('voiced'), total = Math.round(end * FPS), half = Math.ceil(total / 2), parts = [0, 1].map((n) => join(out, `${version}.part${n}.mp4`));
   await writeFile(PLAN, await plan(first));
   const part = async (page, n, from, to) => {
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-c:v', ...encoder, '-g', '120', parts[n]].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -76,8 +76,8 @@ if (mode === 'check') {
   };
   const heard = once(mix(), 'close');
   await Promise.all([part(first, 0, 0, half), part(await open(1920), 1, half, total)]); if ((await heard)[0]) throw new Error('no sound');
-  const list = join(out, `${label}.txt`); await writeFile(list, parts.map((p) => `file '${p.replaceAll('\\', '/')}'\n`).join(''));
-  const done = join(out, `${label}.mp4`), fresh = join(out, `${label}.new.mp4`);
+  const list = join(out, `${version}.txt`); await writeFile(list, parts.map((p) => `file '${p.replaceAll('\\', '/')}'\n`).join(''));
+  const done = join(out, `${version}.mp4`), fresh = join(out, `${version}.new.mp4`);
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-i', join(out, 'sound.wav'), '-c:v', 'copy', ...heardAs, '-t', String(end), '-movflags', '+faststart', fresh]);
   await rename(fresh, done); await Promise.all([...parts, list].map((f) => rm(f))); console.log(`${total} frames, ${end.toFixed(1)} s of film in ${((Date.now() - started) / 1000).toFixed(0)} s -> ${done}`); await stop();
 }

@@ -28,13 +28,20 @@ For the operator:
 
 For the next session:
 
-- Name the music in the credits of the four films when they are rendered again.
+- Replace the four English films in the release `films` by the new ones, whose titles have no number and whose credits name the music. The operator releases them. The German ones follow with the new voice.
 - Safari, Firefox, a real phone and a screen reader have not been tried.
 - No learner has been tested.
 - Nobody has installed the skill on a computer without its programs.
 - No whole film has been spoken through the ElevenLabs plugin yet, only one sentence.
 
 ## Entries
+
+### 2026-12-28 Kit slimmed
+
+- Trigger: the operator asked what is overbuilt or doubled and wants it removed.
+- Found: half of the engine served a second kind of film with two styles, which no film uses.
+- Changed: one look in `look.js` takes the place of `styles.js` and `types.js`, the fields `type` and `style` of a film are gone, and the titles have no number. The faster drawing of pictures in many strips is in the package now. A film made with the older kit works on, because the two fields are ignored.
+- Evidence: in the workshop, pictures of all films had the same checksums before and after. The package alone, in a folder of its own, ran `check` for its three films in both languages without a fault.
 
 ### 2026-12-28 The voice through the ElevenLabs plugin
 
