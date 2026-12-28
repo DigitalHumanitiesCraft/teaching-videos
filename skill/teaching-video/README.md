@@ -8,7 +8,7 @@ A skill for AI harnesses such as Claude Code, with which an agent makes short te
 2. Tell the agent what you want to explain and to whom, for example „Make a teaching video for first-year nursing students that explains why a mean can mislead“.
 3. The agent proposes the kind of film and an example, writes the text and waits for your yes. Then it draws, checks and renders.
 
-You need Node.js 20.11 or newer, `ffmpeg`, and Python with `numpy` and `scipy`. The agent asks before it fetches Playwright, its browser and three.js. For your own voice you also need `uv` and a recording.
+You need Node.js 20.11 or newer, `ffmpeg`, and Python with `numpy` and `scipy`. The agent asks before it fetches Playwright, its browser and three.js. For your own voice you also need `uv` and a recording. The recording can be read aloud or generated with a clone of your voice in ElevenLabs, whose plugin for Claude Code the agent can use after you have signed in.
 
 It was developed on Windows with an NVIDIA card. The kit also has a path for computers without one and for macOS and Linux, which nobody has tried yet.
 

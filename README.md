@@ -9,7 +9,7 @@ Watch the films at https://dhcraft.org/teaching-videos/.
 1. Download this repository (green button „Code“, „Download ZIP“) and unpack it.
 2. Start your AI agent in the unpacked folder, for example [Claude Code](https://claude.com/claude-code), and ask it to install the skill `skill/teaching-video/` and the programs it needs. By hand, copy that folder to `.claude/skills/` in your home folder.
 3. Tell the agent what you want to explain and to whom, for example „Make a teaching video for first-year nursing students that explains why a mean can mislead“.
-4. The agent proposes the spoken text. Correct it, then it draws the film and shows it with captions. A voice is optional.
+4. The agent proposes the spoken text. Correct it, then it draws the film and shows it with captions. A voice is optional. You read the text aloud, or the agent has it spoken by a clone of your voice in ElevenLabs, directly through the ElevenLabs plugin for Claude Code. The steps stand in [voice.md](skill/teaching-video/references/voice.md).
 
 **What you need.** An AI agent that can run programs on your computer, Node.js 20.11 or newer, `ffmpeg`, and Python with `numpy` and `scipy`. The agent installs what is missing and asks before it downloads anything. Agent and voice service have prices of their own.
 

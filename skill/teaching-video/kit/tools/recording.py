@@ -1,7 +1,7 @@
 """Put a whole recording of a film's text, for example from Suno, in the place of the generated voice.
 
     uv run --no-project --with faster-whisper --with numpy \
-        python -X utf8 tools/recording.py <film> <part 1> [<part 2> ...] [--language=en] [--compare] [--lines name,name]
+        python -X utf8 tools/recording.py <film> <part 1> [<part 2> ...] [--language=en] [--compare] [--lines name,name] [--voice=warm]
 
 The parts are WAV or MP3 files in the order of speech.txt, each with any number of units, or one
 file with all of them. One recording keeps the voice the same. The
@@ -81,6 +81,7 @@ def options():
     cli.add_argument("film")
     cli.add_argument("parts", nargs="+")
     cli.add_argument("--language", default="de", help="spoken language of the recording")
+    cli.add_argument("--voice", default="clear", help="filter of studio/sound.py that fits the voice, clear or warm")
     cli.add_argument("--compare", action="store_true", help="report on several whole recordings of the same text")
     cli.add_argument("--lines", help="take only these lines, separated by commas, and keep the others")
     return cli.parse_args()
@@ -113,6 +114,9 @@ def cut(parts, text, model, args, out):
         # up to three changed words at the edge still belong to the unit
         a = max(a - min(3, spots[0] - first + len(words)), last + 1)
         b = min(b + min(3, first - 1 - spots[-1]), following - 1)
+        # a changed last word may be heard as two, so what follows without a pause belongs to it
+        while spots[-1] < first - 1 and b + 1 < following and heard[b + 1][1] - heard[b][2] < 0.25:
+            b += 1
         start = quietest(x, heard[a - 1][2] - 0.1 if a else 0, heard[a][1] + 0.05)
         after = heard[b + 1][1] + 0.05 if b + 1 < len(heard) else len(x) / SR
         end = quietest(x, heard[b][2] - 0.05, min(after, heard[b][2] + 1.5))
@@ -126,7 +130,7 @@ def cut(parts, text, model, args, out):
         opens, closes = (float(v) for v in listener.bounds(piece, SR))
         score = difflib.SequenceMatcher(None, words, plain[a : b + 1], autojunk=False).ratio()
         chosen[key] = {"file": f"{key}.wav", "folder": "recording", "score": round(score, 3), "start": round(max(opens, said[0][1] - 0.3), 3),
-                       "end": round(min(closes, said[-1][2] + 0.4), 3), "heard": " ".join(plain[a : b + 1]), "pause": pause, "text": spoken, "words": []}
+                       "end": round(min(closes, said[-1][2] + 0.4), 3), "heard": " ".join(plain[a : b + 1]), "pause": pause, "text": spoken, "voice": args.voice, "words": []}
         # recognition stretches a first word into the silence before it
         chosen[key]["words"] = [[w, max(s, chosen[key]["start"]), e] for w, s, e in listener.align(words, said)]
         rows = differences(words, plain[a : b + 1])

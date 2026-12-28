@@ -1,6 +1,6 @@
 // The look of Digital Humanities Craft for teaching videos: a real source on a table, a sheet of paper beside it, and the
 // colours, fonts and mark of brand-assets. It holds what every film of this look shares. Places are given in 1920 x 1080.
-import { SITE } from './brand.js';
+import { MUSIC, SITE } from './brand.js';
 import { tr } from './lang.js';
 
 export const LEAD_IN = 4.5, CREDITS = 8;
@@ -22,14 +22,15 @@ export function title(t, { g, ease, alpha, look, images }, { series, text, x = 1
 }
 
 /** The last card: the mark, who made the film, and where to find us. `rows` are [what, ...who]. */
-export function credits(t, { g, ease, alpha, look, images, voiced }, from, all) {
-  const rows = all.filter(([what]) => voiced || what !== tr('Voice', 'Stimme')), left = images.mark ? 760 : 420;
+export function credits(t, { g, ease, alpha, look, images, voiced, music }, from, all) {
+  const named = music ? [...all.slice(0, -1), MUSIC.row, [...all.at(-1).slice(0, 2), MUSIC.except]] : all;
+  const rows = named.filter(([what]) => voiced || what !== tr('Voice', 'Stimme')), left = images.mark ? 760 : 420, step = Math.min(172, 780 / (rows.length - 1));
   alpha(ease(t, from, from + 0.9), () => {
     g.fillStyle = look.plate; g.fillRect(0, 0, 1920, 1080); g.textBaseline = 'alphabetic';
     if (images.mark) alpha(ease(t, from + 0.6, from + 1.8), () => { const h = 400 * (0.965 + 0.035 * ease(t, from + 0.6, from + 2.6)), w = (h * images.mark.width) / images.mark.height; g.drawImage(images.mark, 390 - w / 2, 490 - h / 2, w, h); g.textAlign = 'center'; g.font = `600 32px ${look.title}`; g.fillStyle = look.ink; g.fillText(SITE, 390, 772); });
     g.textAlign = 'left';
     rows.forEach(([what, ...who], i) => alpha(ease(t, from + 0.9 + i * 0.18, from + 1.7 + i * 0.18), () => {
-      const y = 525 + (i - (rows.length - 1) / 2) * 172 - 25; g.font = `600 28px ${look.text}`; g.fillStyle = look.accent; g.fillText(what, left, y);
+      const y = 525 + (i - (rows.length - 1) / 2) * step - 25; g.font = `600 28px ${look.text}`; g.fillStyle = look.accent; g.fillText(what, left, y);
       g.fillStyle = look.ink; who.forEach((w, k) => { g.font = `${k ? 400 : 600} 36px ${look.text}`; g.fillText(w, left + 140, y + k * 50); });
     }));
   });

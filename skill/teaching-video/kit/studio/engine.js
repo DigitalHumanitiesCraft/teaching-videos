@@ -200,10 +200,10 @@ function caption(t) {
 window.show = (t) => {
   t = clamp(t, 0, END); g.setTransform(K, 0, 0, K, 0, 0); g.globalAlpha = 1; ground();
   const p = plan.paper, scene = (plan.scenes || []).find((s) => t >= s.from && t <= s.to);
-  if (scene && look.full) { g.save(); if (captions) { g.beginPath(); g.roundRect(...win, look.radius); g.clip(); g.translate(win[0], win[1]); g.scale(win[2] / 1920, win[3] / 1080); } scene.draw(t, { g, images, made, ease, clamp, shown, alpha, look, voiced }); g.restore(); }
+  if (scene && look.full) { g.save(); if (captions) { g.beginPath(); g.roundRect(...win, look.radius); g.clip(); g.translate(win[0], win[1]); g.scale(win[2] / 1920, win[3] / 1080); } scene.draw(t, { g, images, made, ease, clamp, shown, alpha, look, voiced, music: film.music }); g.restore(); }
   else if (scene) { // a drawn scene fills the window, in units of 1632 x 918
     g.save(); shadow(60, 22); g.fillStyle = look.plate; round(...win, look.radius); g.fill(); noShadow(); g.clip(); g.translate(win[0], win[1]); g.scale(win[2] / 1632, win[2] / 1632);
-    scene.draw(t, { g, images, made, ease, clamp, shown, alpha, look, voiced }); g.restore();
+    scene.draw(t, { g, images, made, ease, clamp, shown, alpha, look, voiced, music: film.music }); g.restore();
   } else if (!p || t >= p.enter) {
     alpha(p ? ease(t, p.enter, p.enter + 1) : 1, () => tool(t));
     if (p && t < p.enter + p.travel) { // the sheet flies to the place where the tool shows the same scan

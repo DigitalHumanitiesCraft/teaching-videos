@@ -20,8 +20,13 @@ SR = 48000
 ROOT = Path(__file__).parents[1]
 LOUD = -16.0  # LUFS of the voice, so that a phone speaker is loud enough
 MUSIC = -6.0  # music in title and credits against the voice in dB
-# Below 75 Hz a voice has only rumble. Less at 280 Hz takes away the dull tone, more at 3.2 kHz makes the consonants clear.
-VOICE = "highpass=f=75:poles=2,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=0.9:g=2.5,treble=g=1.5:f=9000,acompressor=threshold=-24dB:ratio=2:attack=8:release=140:knee=6,deesser=i=0.15"
+# Every voice has a filter of its own, named by `voice` in takes.json. The first clears a dull voice: only rumble lies below 75 Hz, less at 280 Hz
+# takes away the dull tone, more at 3.2 kHz makes the consonants clear. `warm` softens a metallic one: more body at 190 Hz, less of the small
+# room at 400 Hz, less edge at 2.4 kHz and in the S sounds at 6.1 kHz.
+VOICES = {
+    "clear": "highpass=f=75:poles=2,equalizer=f=280:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=0.9:g=2.5,treble=g=1.5:f=9000,acompressor=threshold=-24dB:ratio=2:attack=8:release=140:knee=6,deesser=i=0.15",
+    "warm": "highpass=f=70:poles=2,equalizer=f=190:t=q:w=0.8:g=4.5,equalizer=f=400:t=q:w=1.2:g=-5,equalizer=f=2400:t=q:w=1:g=-4.5,equalizer=f=6100:t=q:w=2:g=-7,treble=g=-1.5:f=9000,acompressor=threshold=-26dB:ratio=2:attack=12:release=160:knee=6",
+}
 out = ROOT / "out" / sys.argv[1]
 plan = json.loads((out / "events.json").read_text(encoding="utf-8"))
 n = int(plan["end"] * SR)
@@ -121,7 +126,7 @@ if voiced:
         i = int(line["start"] * SR)
         x = x[: n - i]
         said[i : i + len(x)] += x * 0.1 / np.sqrt(np.mean(x[np.abs(x) > 0.02 * np.abs(x).max()] ** 2))
-    said = decode("-f", "f32le", "-ar", SR, "-ac", 1, "-i", "-", "-af", VOICE, data=said.astype(np.float32).tobytes())[:n]
+    said = decode("-f", "f32le", "-ar", SR, "-ac", 1, "-i", "-", "-af", VOICES[known[plan["lines"][0]["id"]].get("voice", "clear")], data=said.astype(np.float32).tobytes())[:n]
     mix[: len(said)] += raised(said, LOUD)[:, None]
     # A limiter for the single peaks. The rest stays as it was mixed, or pauses would become louder.
     mix = decode("-f", "f32le", "-ar", SR, "-ac", 2, "-i", "-", "-af", "alimiter=limit=0.8:attack=3:release=60:level=false", channels=2, data=mix.astype(np.float32).tobytes()).reshape(-1, 2)[:n]

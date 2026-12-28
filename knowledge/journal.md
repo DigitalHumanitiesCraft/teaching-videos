@@ -32,8 +32,16 @@ For the next session:
 - Safari, Firefox, a real phone and a screen reader have not been tried.
 - No learner has been tested.
 - Nobody has installed the skill on a computer without its programs.
+- No whole film has been spoken through the ElevenLabs plugin yet, only one sentence.
 
 ## Entries
+
+### 2026-12-28 The voice through the ElevenLabs plugin
+
+- Trigger: the operator installed and signed in to the plugin and wants it documented as part of the workflow.
+- Found: one accepted sentence was generated, fetched and recognised word for word. A version costs about half a credit per character. The plugin has no setting for the strength of a professional clone and does not take recordings for a new one.
+- Changed: voice.md of the skill describes the plugin beside the two older ways, README of repository and skill name it. The package also takes over the newer kit, which names the music in the credits, stops a render that stands still for a minute, and joins a new sound only with pictures of the same times.
+- Evidence: the package unpacked in an empty folder, `check tei-letter` in both languages without a fault.
 
 ### 2026-12-28 Published
 
